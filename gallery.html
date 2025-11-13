@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gallery | My Website</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0d1b33;
+      color: #e0e0e0;
+    }
+    .site-header {
+      background-color: #1a2b4d;
+      padding: 1rem 0;
+    }
+    .site-header .brand {
+      color: #f4f3ee;
+      font-weight: 600;
+    }
+    .nav-menu a {
+      color: #e0e0e0;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .nav-menu a:hover, .nav-menu a.active {
+      color: #ffcc00;
+    }
+
+    main h2 {
+      color: #ffcc00;
+      font-weight: 600;
+      margin-bottom: 1rem;
+    }
+    main p {
+      color: #cfd8dc;
+    }
+
+    /* Gallery Grid */
+    .gallery-item {
+      display: block;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      cursor: pointer;
+    }
+    .gallery-item.hidden {
+      opacity: 0;
+      transform: scale(0.9);
+      pointer-events: none;
+    }
+    .gallery-item img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+      transition: transform 0.3s;
+    }
+    .gallery-item img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Lightbox */
+    #lightboxOverlay {
+      display: flex;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.95);
+      justify-content: center;
+      align-items: center;
+      z-index: 9999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    #lightboxOverlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+    #lightboxOverlay img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.7);
+    }
+    #lightboxClose {
+      position: absolute;
+      top: 20px; right: 30px;
+      font-size: 30px;
+      color: #ffcc00;
+      cursor: pointer;
+      z-index: 10001;
+    }
+
+    /* Filter Buttons */
+    .filter-btns button {
+      margin: 0 5px 10px 0;
+      color: #e0e0e0;
+      border-color: #ffcc00;
+      transition: 0.3s;
+    }
+    .filter-btns button.active, .filter-btns button:hover {
+      background-color: #ffcc00;
+      color: #0d1b33;
+    }
+
+    .site-footer {
+      background-color: #1a2b4d;
+      color: #e0e0e0;
+    }
+    .site-footer a {
+      color: #ffcc00;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="site-header">
+        <nav class="navbar navbar-expand-lg site-header">
+  <div class="container d-flex justify-content-between align-items-center">
+    <!-- Логотип -->
+    <a class="navbar-brand brand" href="#">My Website</a>
+
+    <!-- Кнопка гамбургера -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      &#9776; <!-- твой гамбургер -->
+    </button>
+
+    <!-- Список ссылок -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav d-flex gap-4">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link active" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </header>
+  <!-- MAIN -->
+  <main class="gallery-main py-5">
+    <div class="container text-center">
+      <h2>Our Gallery</h2>
+      <p>Click an image to enlarge. Filter by category:</p>
+
+      <div class="filter-btns mb-4">
+        <button class="btn btn-outline-primary active" data-filter="all">All</button>
+        <button class="btn btn-outline-primary" data-filter="1">1</button>
+        <button class="btn btn-outline-primary" data-filter="2">2</button>
+        <button class="btn btn-outline-primary" data-filter="3">3</button>
+      </div>
+
+      <div class="row g-3" id="galleryGrid">
+        <div class="col-md-4 gallery-item" data-category="1"><img src="images/photo_5235509377018563640_y.jpg" alt="1"></div>
+        <div class="col-md-4 gallery-item" data-category="2"><img src="images/photo_5235509377018563641_y.jpg" alt="2"></div>
+        <div class="col-md-4 gallery-item" data-category="3"><img src="images/photo_5235509377018563643_y.jpg" alt="3"></div>
+        <div class="col-md-4 gallery-item" data-category="1"><img src="images/photo_5235509377018563644_y.jpg" alt="1"></div>
+        <div class="col-md-4 gallery-item" data-category="2"><img src="images/photo_5235509377018563645_y.jpg" alt="2"></div>
+        <div class="col-md-4 gallery-item" data-category="3"><img src="images/photo_5235509377018563644_y (1).jpg" alt="3"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Lightbox -->
+  <div id="lightboxOverlay">
+    <span id="lightboxClose">&times;</span>
+    <img src="" alt="">
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer py-4 text-center mt-5">
+    <div class="container">
+      <p>&copy; 2025 My Website. All rights reserved.</p>
+      <div class="social-links mt-2">
+        <a href="#" class="me-3">Facebook</a>
+        <a href="#" class="me-3">Instagram</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      const overlay = $('#lightboxOverlay');
+      const lightboxImg = $('#lightboxOverlay img');
+      const closeBtn = $('#lightboxClose');
+      let currentIndex = 0;
+
+      function getVisibleItems() {
+        return $('#galleryGrid .gallery-item').not('.hidden').find('img');
+      }
+
+      // Filter
+      $('.filter-btns button').click(function() {
+        const filter = $(this).data('filter');
+        $('.filter-btns button').removeClass('active');
+        $(this).addClass('active');
+
+        if(filter === 'all') $('.gallery-item').removeClass('hidden');
+        else {
+          $('.gallery-item').each(function() {
+            $(this).toggleClass('hidden', $(this).data('category') != filter);
+          });
+        }
+      });
+
+      // Open Lightbox
+      $('#galleryGrid').on('click', '.gallery-item img', function() {
+        const visibleItems = getVisibleItems();
+        currentIndex = visibleItems.index(this);
+        lightboxImg.attr('src', $(this).attr('src'));
+        overlay.addClass('active');
+      });
+
+      // Close Lightbox
+      function closeLightbox() {
+        overlay.removeClass('active');
+        lightboxImg.attr('src','');
+      }
+
+      overlay.click(function(e) {
+        if(e.target.id === 'lightboxOverlay') closeLightbox();
+      });
+      closeBtn.click(closeLightbox);
+
+      // Keyboard navigation
+      $(document).keydown(function(e) {
+        if(!overlay.hasClass('active')) return;
+        const visibleItems = getVisibleItems();
+        if(e.key === 'ArrowRight') {
+          currentIndex = (currentIndex + 1) % visibleItems.length;
+          lightboxImg.attr('src', visibleItems.eq(currentIndex).attr('src'));
+        } else if(e.key === 'ArrowLeft') {
+          currentIndex = (currentIndex - 1 + visibleItems.length) % visibleItems.length;
+          lightboxImg.attr('src', visibleItems.eq(currentIndex).attr('src'));
+        } else if(e.key === 'Escape') closeLightbox();
+      });
+    });
+  </script>
+</body>
+</html>

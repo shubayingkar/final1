@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact | My Website</title>
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <!-- External CSS -->
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+        <nav class="navbar navbar-expand-lg site-header">
+  <div class="container d-flex justify-content-between align-items-center">
+    <!-- Логотип -->
+    <a class="navbar-brand brand" href="#">My Website</a>
+
+    <!-- Кнопка гамбургера -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+      aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      &#9776; <!-- твой гамбургер -->
+    </button>
+
+    <!-- Список ссылок -->
+    <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+      <ul class="navbar-nav d-flex gap-4">
+        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
+        <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+  </header>
+
+  <!-- ===== MAIN ===== -->
+  <main class="contact-main py-5">
+    <div class="container">
+      <h2 class="text-center mb-4">Contact Us</h2>
+
+      <!-- Contact Form -->
+      <form id="contactForm" class="mb-5">
+        <div class="mb-3">
+          <label for="name" class="form-label">Name *</label>
+          <input type="text" class="form-control" id="name" required>
+        </div>
+        <div class="mb-3">
+          <label for="email" class="form-label">Email *</label>
+          <input type="email" class="form-control" id="email" required>
+        </div>
+        <div class="mb-3">
+          <label for="password" class="form-label">Password *</label>
+          <input type="password" class="form-control" id="password" required>
+          <small id="passwordStrength" class="form-text"></small>
+        </div>
+        <div class="mb-3">
+          <label for="confirmPassword" class="form-label">Confirm Password *</label>
+          <input type="password" class="form-control" id="confirmPassword" required>
+        </div>
+        <div class="mb-3">
+          <label for="message" class="form-label">Message *</label>
+          <textarea class="form-control" id="message" rows="3" required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Send</button>
+      </form>
+
+      <!-- Search Box -->
+      <div class="mb-3">
+        <input type="text" id="searchInput" class="form-control" placeholder="Search contacts...">
+      </div>
+
+      <!-- CRUD Table -->
+      <div class="table-responsive">
+        <table class="table table-bordered text-center" id="contactsTable">
+          <thead class="table-light">
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Message</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Dynamic Rows -->
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Add Contact Modal -->
+      <div class="modal fade" id="addContactModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog">
+          <div class="modal-content">
+            <div class="modal-header">
+              <h5 class="modal-title">Add Contact</h5>
+              <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+              <input type="text" id="modalName" class="form-control mb-2" placeholder="Name">
+              <input type="email" id="modalEmail" class="form-control mb-2" placeholder="Email">
+              <textarea id="modalMessage" class="form-control" placeholder="Message"></textarea>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+              <button type="button" class="btn btn-primary" id="saveContactBtn">Save</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn btn-success mt-3" data-bs-toggle="modal" data-bs-target="#addContactModal">Add Contact</button>
+    </div>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="site-footer py-4 text-center mt-5">
+    <div class="container">
+      <p>&copy; 2025 My Website. All rights reserved.</p>
+      <div class="social-links mt-2">
+        <a href="#" class="me-3">Facebook</a>
+        <a href="#" class="me-3">Instagram</a>
+        <a href="#">Twitter</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    $(document).ready(function() {
+      // Password strength
+      $('#password').on('input', function() {
+        let pass = $(this).val();
+        let strengthText = $('#passwordStrength');
+        let strength = 0;
+        if(pass.length>=8) strength++;
+        if(/[A-Z]/.test(pass)) strength++;
+        if(/[a-z]/.test(pass)) strength++;
+        if(/\d/.test(pass)) strength++;
+        if(/[^A-Za-z0-9]/.test(pass)) strength++;
+        if(strength<=2){ strengthText.text('Weak').css('color','red'); }
+        else if(strength===3){ strengthText.text('Medium').css('color','orange'); }
+        else{ strengthText.text('Strong').css('color','green'); }
+      });
+
+      // Form validation
+      $('#contactForm').on('submit', function(e){
+        e.preventDefault();
+        let email = $('#email').val().trim();
+        let name = $('#name').val().trim();
+        let msg = $('#message').val().trim();
+        let password = $('#password').val();
+        let confirm = $('#confirmPassword').val();
+        let emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        if(!name || !email || !msg || !password || !confirm){
+          alert('Fill all fields!');
+          return;
+        }
+        if(!emailRegex.test(email)){
+          alert('Invalid email!');
+          return;
+        }
+        if(password!==confirm){
+          alert('Passwords do not match!');
+          return;
+        }
+        alert('Form submitted!');
+        $(this).trigger('reset');
+        $('#passwordStrength').text('');
+      });
+
+      // CRUD Table
+      let contacts = [];
+      function renderTable(){
+        let tbody = $('#contactsTable tbody');
+        tbody.empty();
+        contacts.forEach((c, i)=>{
+          let row = `<tr data-index="${i}">
+            <td>${c.name}</td>
+            <td>${c.email}</td>
+            <td>${c.message}</td>
+            <td>
+              <button class="btn btn-sm btn-warning edit-btn">Edit</button>
+              <button class="btn btn-sm btn-danger delete-btn">Delete</button>
+            </td>
+          </tr>`;
+          tbody.append(row);
+        });
+      }
+
+      // Add Contact
+      $('#saveContactBtn').click(function(){
+        let name = $('#modalName').val().trim();
+        let email = $('#modalEmail').val().trim();
+        let msg = $('#modalMessage').val().trim();
+        if(!name || !email || !msg){ alert('Fill all fields'); return; }
+        contacts.push({name,email,message:msg});
+        renderTable();
+        $('#addContactModal').modal('hide');
+        $('#modalName,#modalEmail,#modalMessage').val('');
+      });
+
+      // Delete Contact
+      $('#contactsTable').on('click','.delete-btn',function(){
+        let index = $(this).closest('tr').data('index');
+        if(confirm('Delete this contact?')){
+          contacts.splice(index,1);
+          $(this).closest('tr').fadeOut(300,function(){ $(this).remove(); });
+        }
+      });
+
+      // Edit Contact
+      $('#contactsTable').on('click','.edit-btn',function(){
+        let index = $(this).closest('tr').data('index');
+        let contact = contacts[index];
+        let newName = prompt('Edit Name', contact.name);
+        let newEmail = prompt('Edit Email', contact.email);
+        let newMsg = prompt('Edit Message', contact.message);
+        if(newName && newEmail && newMsg){
+          contacts[index]={name:newName,email:newEmail,message:newMsg};
+          renderTable();
+        }
+      });
+
+      // Dynamic Search
+      $('#searchInput').on('keyup', function(){
+        let val = $(this).val().toLowerCase();
+        $('#contactsTable tbody tr').filter(function(){
+          $(this).toggle($(this).text().toLowerCase().indexOf(val)>-1);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
